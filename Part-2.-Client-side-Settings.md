@@ -1,7 +1,5 @@
 In this guide we'll cover how to deal with editable settings. Please read Part 1 if you haven't already.
 
-There are some quirks of ModConfig that we'll cover in this guide as well.
-
 ## Sending an Editable Setting
 
 We'll start off by adding a boolean setting to our Mod Controller from part 1.
