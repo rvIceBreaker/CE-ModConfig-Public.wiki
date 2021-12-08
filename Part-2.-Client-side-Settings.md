@@ -40,9 +40,9 @@ Because our setting above is client-side, we'll be receiving it in the `Apply Mo
 
 The `Setting Read ...` nodes are helper methods for reading settings values in our `Apply Mod ... Settings` events.
 
-Because only changed settings get sent to the `Apply ...` events, every setting that you may receive needs to be checked for. The `Setting Read ...` nodes help keep things clean, and provide you with some simple `Value Set` and `Value Not Set` execution pins to control flow in your blueprint.
+The `Settings Object` returned from the `Apply Mod ... Settings` events contain a collection of the changed settings within them. Because of this design, each setting that you could possibly receive needs to be checked when the `Apply Mod ... Settings` events fire.
 
-This gives you a couple ways you can organize your code, as you can either string multiple `Setting Read ...` nodes together, or use a Sequence node to roll through all the settings your mod exposes.
+The straight-forward way to do this is to use a Sequence node, however you could code up some adapter to call `Setting Read ...` nodes in a loop if you have more complex requirements.
 
 At this point, you're now sending out some variable stored in your mod controller, and you can store a new value in that variable when a user makes a change to it. Remember that this currently only applies on the client.
 
