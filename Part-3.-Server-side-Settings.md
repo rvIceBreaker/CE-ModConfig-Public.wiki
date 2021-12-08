@@ -45,9 +45,24 @@ Capturing changes for server-side settings is similar to what we did in part 2, 
 
 Now you're capturing both client-side settings changes, and server-side settings changes.
 
+You can build and test your mod, but this may be difficult to see in action.
+
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_2_test.png]]
+
+Here is the setup to the above image
+* Client A has modified "My Variable"
+* Client A has modified "My Text Setting"
+* Client B has **not** modified "My Variable"
+
+And here is the explanation
+* "My Variable" is different between clients because it is client-side only; each client can change this setting independent of the server and other clients
+* "My Text Setting" is the same because it is server-side. Because the value is requested from the server when the window opens, the value is the same for both clients
+
+**note:** there's a small 'gotcha' to this setup; settings values do not update in real-time. They only update when the Mod Settings window is opened, thus for Client B to see the change Client A made, the window had to be closed and re-opened on Client B.
+
 You may have noticed that `GetModSettings` returns both client and server settings, but changes respond back on two separate events. Again, its important to understand that these two events will fire in **two different copies** of this mod controller- one on the client and one on the server, depending on the settings changed.
 
-When the event fires on the server object, you can then replicate this back to the client object using standard replication in Unreal. This may be necessary to do as well if for example, you change client-side behavior based on the server's setting, such as enabling or disable UI if features are enabled or disabled server-wide.
+When the event fires on the server object, you can then replicate this back to the client object using standard replication in Unreal. This may be necessary to do if the client-side mod controller or another object needs to know the value of a server-side variable.
 
 ## Conclusion
 
