@@ -52,7 +52,7 @@ You can compile and test your mod now.
 
 When you open the Mod Settings window, you should see your new setting. If you make a change to this and apply it, the window will close. Re-open the Mod Settings window to see the new value you applied.
 
-![](help/img/clientsettings_2_test-anim.webp)
+![](https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/173537f15bf88880435c5c55df7330cf298ea468/help/img/clientsettings_2_test-anim.webp)
 
 **note:** The Mod Settings window requests new settings every time it is opened, meaning the values you see when the window is opened will be the currently set values for each mod.
 
