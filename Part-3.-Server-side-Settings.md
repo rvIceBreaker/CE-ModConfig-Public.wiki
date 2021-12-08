@@ -6,14 +6,18 @@ There may be some caveats as well, so we'll cover those points as well.
 
 To start off we'll publish a new setting that will be server-side only.
 
-1. Create a new text variable in your mod controller, give it any name you want
+1. Create a new text variable in your mod controller, give it any name you want  
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_1_add-textvar.png]]
 1. Open the `GetModSettings` function in your mod controller
 1. Add a `Add Setting Single Line Text` node
 1. Set the `Name` field, make note that we'll need it later
 1. Set the `Label Text`, `Tooltip Text`, and `Hint Text` as you feel is necessary
 1. Plug your new text variable into the `Value` pin of the `Add Setting Single Line Text` node
-1. Add a `Setting Mark Server Side` node, and link the `Setting Object` pins
+1. Add a `Setting Mark Server Side` node, and link the `Setting Object` pins  
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_1_add-markserverside.png]]
 1. Add a `Mod Append Setting` node, and link the `Mod Object` and `Setting Object` pins as you had before
+
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_1_add-settingsinglelinetext.png|width=800px]]
 
 The key here is the `Setting Mark Server Side` node. This tags our setting as being server-side, which has some implications
 
@@ -31,10 +35,13 @@ From here, we're now publishing a new text setting that will be displayed in a s
 Capturing changes for server-side settings is similar to what we did in part 2, except now we use the `Event Apply Mod Server Settings` event in our mod controller
 
 1. Open your mod controller's Event graph
-1. Add/Create an `Apply Mod Server Settings` Event
+1. Add/Create an `Apply Mod Server Settings` Event  
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_2_add-serversettingsevent.png]]
 1. Add a `Setting Read Text` node
 1. Set the `Setting Name` field to the name of your setting defined earlier in `GetModSettings`
 1. Use the `Value Set` output to set the text variable you created in the mod controller previously
+
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_2_applymodserversettings.png]]
 
 Now you're capturing both client-side settings changes, and server-side settings changes.
 
