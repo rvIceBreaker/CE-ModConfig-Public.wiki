@@ -7,11 +7,14 @@ There are some quirks of ModConfig that we'll cover in this guide as well.
 We'll start off by adding a boolean setting to our Mod Controller from part 1.
 
 1. Open your mod controller object
-1. Add a boolean variable, give it any name you want
+1. Add a boolean variable, give it any name you want  
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/clientsettings_1_addvariable.png]]
 1. Open the `GetModSettings` function
 1. Add a `Add Setting Boolean` node and hook it up with a `Mod Append Setting` node as you did in part 1
 1. Enter a name into the Name field, and keep in mind we'll need this name later
 1. Plug in your variable from step 2 into the Value pin of our new `Add Setting Boolean` node
+
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/clientsettings_1_addsetting.png|width=700px]]
 
 At this point, our mod controller will now send the value of our boolean value to every player that opens the ModConfig menu. Note that I wrote 'every player'.
 
@@ -35,6 +38,8 @@ Because our setting above is client-side, we'll be receiving it in the `Apply Mo
 1. Using the `Value` pin, set the value of your boolean variable you created earlier
 1. Use the `Value Set` output to set your variable
 
+[[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/clientsettings_2_applysettingsevent.png]]
+
 The `Setting Read ...` nodes are helper methods for reading settings values in our `Apply Mod ... Settings` events.
 
 Because only changed settings get sent to the `Apply ...` events, every setting that you may receive needs to be checked for. The `Setting Read ...` nodes help keep things clean, and provide you with some simple `Value Set` and `Value Not Set` execution pins to control flow in your blueprint.
@@ -46,6 +51,8 @@ At this point, you're now sending out some variable stored in your mod controlle
 You can compile and test your mod now.
 
 When you open the Mod Settings window, you should see your new setting. If you make a change to this and apply it, the window will close. Re-open the Mod Settings window to see the new value you applied.
+
+![](help/img/clientsettings_2_test-anim.webp)
 
 **note:** The Mod Settings window requests new settings every time it is opened, meaning the values you see when the window is opened will be the currently set values for each mod.
 
