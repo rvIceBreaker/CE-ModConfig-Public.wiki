@@ -1,0 +1,53 @@
+In this guide we'll cover how to publish and capture server-side settings from our Mod Controller.
+
+There may be some caveats as well, so we'll cover those points as well.
+
+## Setting Markers
+
+To start off we'll publish a new setting that will be server-side only.
+
+1. Create a new text variable in your mod controller, give it any name you want
+1. Open the `GetModSettings` function in your mod controller
+1. Add a `Add Setting Single Line Text` node
+1. Set the `Name` field, make note that we'll need it later
+1. Set the `Label Text`, `Tooltip Text`, and `Hint Text` as you feel is necessary
+1. Plug your new text variable into the `Value` pin of the `Add Setting Single Line Text` node
+1. Add a `Setting Mark Server Side` node, and link the `Setting Object` pins
+1. Add a `Mod Append Setting` node, and link the `Mod Object` and `Setting Object` pins as you had before
+
+The key here is the `Setting Mark Server Side` node. This tags our setting as being server-side, which has some implications
+
+* Server-side settings are only visible to logged-in admins
+* Server-side settings are not transmitted in any way to non-admins, not even with default values
+* Players are validated server-side before changed settings are sent to mod controllers
+* Server-side settings do not get applied to the client-side mod controller automatically
+
+At the time of writing, the only setting marker available is for marking a setting as being server-side. In the future, there may be additional markers used to modify how settings controls behave.
+
+From here, we're now publishing a new text setting that will be displayed in a single-line editable text box. It will only be visible and editable by server admins, but it will be sent to the server-side mod controller, and you can decide what to do with it from there.
+
+## Capturing Server-side Settings
+
+Capturing changes for server-side settings is similar to what we did in part 2, except now we use the `Event Apply Mod Server Settings` event in our mod controller
+
+1. Open your mod controller's Event graph
+1. Add/Create an `Apply Mod Server Settings` Event
+1. Add a `Setting Read Text` node
+1. Set the `Setting Name` field to the name of your setting defined earlier in `GetModSettings`
+1. Use the `Value Set` output to set the text variable you created in the mod controller previously
+
+Now you're capturing both client-side settings changes, and server-side settings changes.
+
+You may have noticed that `GetModSettings` returns both client and server settings, but changes respond back on two separate events. Again, its important to understand that these two events will fire in **two different copies** of this mod controller- one on the client and one on the server, depending on the settings changed.
+
+When the event fires on the server object, you can then replicate this back to the client object using standard replication in Unreal. This may be necessary to do as well if for example, you change client-side behavior based on the server's setting, such as enabling or disable UI if features are enabled or disabled server-wide.
+
+## Conclusion
+
+At the end of this guide you now have a mod controller that publishes both client-side and server-side settings that users can modify. You can capture the changes to those settings in both domains as well.
+
+From here on, its up to you on how you employ this functionality or tie it in with your existing systems.
+
+Your next steps may be to serialize the data passed to/from your mod controller to persist the data across sessions.
+
+You can also look at the types of settings ModConfig provides too
