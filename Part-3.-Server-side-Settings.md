@@ -50,19 +50,20 @@ You can build and test your mod, but this may be difficult to see in action.
 [[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_2_test.png]]
 
 Here is the setup to the above image
-* Client A has modified "My Variable"
-* Client A has modified "My Text Setting"
-* Client B has **not** modified "My Variable"
+* Client A and Client B are both admins (MakeMeAdmin)
+* Client A has modified "My Variable" and "My Text Setting"
+* Client B has **not** modified "My Variable" OR "My Text Setting"
+* Client A and Client B both closed and reopened the settings window after changes were made by Client A
 
 And here is the explanation
 * "My Variable" is different between clients because it is client-side only; each client can change this setting independent of the server and other clients
 * "My Text Setting" is the same because it is server-side. Because the value is requested from the server when the window opens, the value is the same for both clients
 
-**note:** there's a small 'gotcha' to this setup; settings values do not update in real-time. They only update when the Mod Settings window is opened, thus for Client B to see the change Client A made, the window had to be closed and re-opened on Client B.
+**note:** there's a small 'gotcha' with the settings window; settings values do not update in real-time, thus the need to close and re-open the window on both clients.
 
-You may have noticed that `GetModSettings` returns both client and server settings, but changes respond back on two separate events. Again, its important to understand that these two events will fire in **two different copies** of this mod controller- one on the client and one on the server, depending on the settings changed.
+When the `Apply Mod Server Settings` event fires on the server object, you can then replicate this back to the client object using standard replication in Unreal. This may be necessary to do if the client-side mod controller or another object needs to know the value of a server-side variable.
 
-When the event fires on the server object, you can then replicate this back to the client object using standard replication in Unreal. This may be necessary to do if the client-side mod controller or another object needs to know the value of a server-side variable.
+I recommend reading into replication and networking documentation for Unreal if you need to know more.
 
 ## Conclusion
 
