@@ -39,7 +39,7 @@ Because our setting above is client-side, we'll be receiving it in the `Apply Mo
 
 [[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/clientsettings_2_applysettingsevent.png]]
 
-### The `Verify Caller` node is very important! Read more about it here
+### The `Verify Caller` node is very important! [[Read more about it here|security-topics#the-verifycaller-node]]
 
 The `Setting Read ...` nodes are helper methods for reading settings values in our `Apply Mod ... Settings` events.
 
