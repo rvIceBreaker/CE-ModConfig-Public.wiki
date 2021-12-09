@@ -10,6 +10,6 @@ ModConfig provides the heavy-lifting as far as synthesizing the mod settings UI 
 
 Users will need to have both your mod and ModConfig installed in order to configure your mod using ModConfig.
 
-If users do not have ModConfig installed, your mod will not fail to run as expected. Only the ability to provide configuration UI will be lost if ModConfig is not available.
+Due to the way ModConfig leverages Conan Exiles' mod patching, if users do not have ModConfig installed your mod will not fail to run. Only the ability to provide configuration UI will be lost if ModConfig is not available.
 
-If the installed version of ModConfig is newer than the interface files you've included (out of date), setting ModConfig to load after your mod should resolve any catastrophic issues- either your mod will not properly display ModConfig UI, or your mod will simply not be able to leverage newer UI elements.
+Testing has shown that if the installed version of ModConfig is newer than the interface files you've included (out of date), setting ModConfig to load after your mod resolves catastrophic issues- either your mod will not properly display ModConfig UI, or your mod will simply not be able to leverage newer UI elements.
