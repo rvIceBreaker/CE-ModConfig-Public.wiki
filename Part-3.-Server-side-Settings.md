@@ -37,11 +37,14 @@ Capturing changes for server-side settings is similar to what we did in part 2, 
 1. Open your mod controller's Event graph
 1. Add/Create an `Apply Mod Server Settings` Event  
 [[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_2_add-serversettingsevent.png]]
+1. Add a `Verify Caller` node and link the `Calling Object` pin
 1. Add a `Setting Read Text` node
 1. Set the `Setting Name` field to the name of your setting defined earlier in `GetModSettings`
 1. Use the `Value Set` output to set the text variable you created in the mod controller previously
 
 [[https://github.com/rvIceBreaker/CE-ModConfig-Public/blob/main/help/img/serversettings_2_applymodserversettings.png]]
+
+### The `Verify Caller` node is very important! [[Read more about it here|security-topics#the-verifycaller-node]]
 
 Now you're capturing both client-side settings changes, and server-side settings changes.
 
