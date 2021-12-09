@@ -30,6 +30,7 @@ Because our setting above is client-side, we'll be receiving it in the `Apply Mo
 
 1. Go to the Event Graph of your mod controller
 1. Add the `Event Apply Mod Client Settings` event
+1. Add a `Verify Caller` node and link the `Calling Object` pin
 1. Add a `Setting Read Bool` node
 1. Link the `Settings Object` pin to our `Setting Read Bool` node
 1. Enter your setting name from above into the `Setting Name` field
